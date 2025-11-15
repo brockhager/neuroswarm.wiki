@@ -15,4 +15,4 @@ How to use
 Support
 - If you need help updating the wiki or the sync script, check `docs/review/pr-checklist-ci.md` or open a PR and tag `docs` and `admin-node` reviewers.
 
-Last updated: 2025-11-15
+Last updated: 2025-11-15T12:40:01-07:00

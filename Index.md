@@ -13,10 +13,13 @@ Navigation:
 - How to contribute to the wiki
  - Terminology & Conventions
 
+## Welcome
+- Home page: [Home](Home.md)
+
 ## Related resources
 - [Docs Index](../index.md)
 - [Contributor Guide](../CONTRIBUTOR-GUIDE.md)
 
 Select a topic to begin.
 
-Last updated: 2025-11-15
+Last updated: 2025-11-15T13:47:36-07:00

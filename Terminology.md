@@ -16,4 +16,4 @@ Conventions
 - Use `data-testid` in UI elements to ensure stable e2e selectors (avoid locating elements by textual content that can be truncated)
 - All CLI & test commands should be provided in fenced code blocks and in both PowerShell and Bash where possible
 
-Last updated: 2025-11-15
+Last updated: 2025-11-15T12:40:40-07:00
