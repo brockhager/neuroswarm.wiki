@@ -1,22 +1,62 @@
-# Welcome to NeuroSwarm
+# NeuroSwarm Wiki (Canonical Home)
 
-## Mission
-NeuroSwarm is building a decentralized AI platform that emphasizes transparent governance, contributor-first collaboration, and auditable decision-making. This wiki is the centralized source for onboarding, architecture, governance, and operational playbooks.
+Welcome to the NeuroSwarm Wiki. This is the canonical, single source of truth for installation, node operations, architecture, governance, and contributor workflow. If a README or code comment conflicts with the wiki, the wiki wins — please open an issue or PR to reconcile.
 
-## Quick Start
-1. Check out our contributor onboarding guide: [Contributor Onboarding](Contributor-Onboarding.md)
-2. Set up your dev environment: `npm ci` and run the Admin Node tests (see [CI/CD & Testing](CI-CD-and-Testing.md))
-3. For governance rituals and proposer flow: [Governance & Anchoring](Governance-Anchoring.md)
+---
+## Essential Pages
+- [Installation](Installation) – One‑click installers & manual setup.
+- [Running Nodes](Running-Nodes) – Operating `ns-node`, `gateway-node`, `vp-node` + health & logs.
+- [Data Flow Architecture](Data-Flow-Architecture) – End‑to‑end pipeline, consensus, reorg handling.
+- [Contributor Policy](Contributor-Policy) – pnpm only (no `package-lock.json`), branching & PR rules.
+- [Updates / Changelog](Updates) – Release notes, breaking changes, migration guidance.
 
-## Contributor Quick Links
-- New contributor? Start with a small documentation PR: [How to Contribute to the Wiki](How-to-contribute-to-the-wiki.md)
-- Need to run tests locally? Use the PR Checklist helper script: `admin-node/scripts/run-pr-checklist.ps1` (or `.sh`)
-- Want to verify the genesis anchor? Follow the guide: [Contributor Genesis Anchor Verification](../contributor-anchor-verification.md)
+---
+## Operator Quick Start
+1. Go to [Installation](Installation) and download platform-specific ZIPs.
+2. Unpack; run provided start script (`start-gateway`, `start-ns`, `start-vp`).
+3. Wait for automatic health poll; gateway script opens browser when ready.
+4. Verify `/health` returns JSON status for each node.
+5. Run connectivity: `node scripts/checkNodeConnectivityClean.mjs`.
+6. Smoke blocks: `node scripts/smokeProduce.mjs` (see Running Nodes for expected output).
 
-## Need help?
-- Join our Discussions: https://github.com/brockhager/neuro-infra/discussions
-- Open an issue or ask for clarification on repository issues.
+---
+## Contributor Quick Start
+1. Clone the monorepo; run `pnpm install -w` (never commit `package-lock.json`).
+2. Read [Contributor Policy](Contributor-Policy) for pnpm + workflow conventions.
+3. Make a doc/code change; run tests (PoS & block production in `neuro-services`).
+4. Use `scripts/publishUpdate.mjs` for release prep → open PR → announce in Discord → merge → CI syncs wiki.
+5. Confirm changes appear here after the `docs-wiki-sync` workflow completes.
 
-See the full index for more pages: [Index](Index.md)
+---
+## Scripts & Automation
+- Packaging: `scripts/package-binaries.mjs` (builds multi‑OS binaries & ZIP installers).
+- Unified launcher: `scripts/launch-node.mjs` (health polling + browser open for gateway).
+- Connectivity: `scripts/checkNodeConnectivityClean.mjs`.
+- Smoke / block production: `scripts/smokeProduce.mjs`.
+- Release / update: `scripts/publishUpdate.mjs`.
+- Git hygiene (multi-repo): `scripts/git-run-all.*`, branch cleanup helpers.
 
-Last updated: 2025-11-15T13:49:48-07:00
+---
+## CI / CD
+- Installer build matrix: `build-release-installers.yml`.
+- Validation / dry‑run sync: `validate-packaging-and-wiki.yml`.
+- Documentation sync: `docs-wiki-sync.yml` (pushes `docs/wiki/*` here).
+- Integration & PoS testing: see `run-nodes-integration.yml` (may vary by branch).
+
+Artifacts include: packaged binaries (`ns-node`, `gateway-node`, `vp-node`) and start scripts with health wait logic.
+
+---
+## Architecture & Governance
+- [Data Flow Architecture](Data-Flow-Architecture) outlines ingestion → consensus → finalization.
+- Governance anchors & proposer rotation documented (see future Governance pages / Updates).
+- PoS, equivocation & reorg handling covered in test suites (`neuro-services/tests`).
+
+---
+## Support & Feedback
+- GitHub Discussions: https://github.com/brockhager/neuro-infra/discussions
+- Issues: open if a page is stale or missing.
+- PRs: small, frequent, pnpm‑compliant.
+
+If a page you need is missing, create a PR; CI will sync it here. This Home page is auto‑refreshed from `neuroswarm/docs/wiki/Home.md` via `pushDocsToWiki.mjs`.
+
+Last updated: 2025-11-16
