@@ -1,1 +1,0 @@
-<contents of docs/wiki/Terminology.md copied>
