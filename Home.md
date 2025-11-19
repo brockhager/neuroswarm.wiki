@@ -1,3 +1,16 @@
+<p align="center">
+  <img src="icon.png" alt="NeuroSwarm" width="500"/>
+</p>
+
+# Welcome to NeuroSwarm
+
+**NeuroSwarm** is a decentralized AI platform that enables users to run their own local AI models while contributing to a global, collaborative "brain." Built on Solana blockchain technology, NeuroSwarm ensures verifiable AI provenance, transparent governance, and community-driven intelligence.
+
+---
+
+## 🚀 Quick Start
+
+### For End Users
 **New!** Download the **NeuroSwarm Desktop Launcher** for a one-click experience:
 
 1. **[Download NeuroSwarm Launcher](Download#neuroswarm-launcher)** (Windows, macOS, Linux)
