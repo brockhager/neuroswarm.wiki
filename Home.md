@@ -16,12 +16,39 @@ Welcome to the NeuroSwarm Wiki. This is the canonical, single source of truth fo
 2. Unpack; run provided start script (`start-gateway`, `start-ns`, `start-vp`).
 3. Wait for automatic health poll; gateway script opens browser when ready.
 4. Verify `/health` returns JSON status for each node.
+	 - Start nodes with `--status` to emit periodic heartbeat logs (60s):
+		 - Example (Windows): `start-windows.bat` opens persistent cmd window; use `start-windows.bat` in each node folder.
+	 - Example log prefixes:
+		 - Gateway: `[GW][2025-11-18T15:20Z] tx admitted: abc123 | sourcesVerified=true`
+		 - VP: `[VP][2025-11-18T15:20Z] produced block #42 | payloadCid=Qm...`
+		 - NS: `[NS][2025-11-18T15:20Z] verified block #42 | signatureValid=true | sourcesValid=true`
 5. Run connectivity: `node scripts/checkNodeConnectivityClean.mjs`.
 6. Smoke blocks: `node scripts/smokeProduce.mjs` (see Running Nodes for expected output).
+7. Troubleshooting: see `Troubleshooting.md`. If you are missing docs on the wiki, open an issue.
+
+---
+## Architecture (short)
+```
+User -> Gateway (mempool + source validation) -> VP (block producer + IPFS publisher) -> NS (verifier & chain state) -> Gateway (requeue after reorg)
+```
+
+## Links & Docs
+- [System Overview](System-Overview.md)
+- [Architecture](Architecture.md)
+- [Sources / Allie-AI](Sources.md)
+- [Testing & CI](Testing.md)
+- [Troubleshooting](Troubleshooting.md)
+- [How to Contribute](Contributing.md)
 
 ---
 ## 📦 Downloads
-👉 See the **[Download](Download)** page for all official release assets, platform installers, checksums, and installation instructions.
+Visit the [Download](Download) page for official release assets and platform installers (copy‑paste examples, checksum verification, and maintainer guidance).
+
+Quick link: See the canonical download page for all release assets.
+
+👉 See [Download](Download.md) for the latest platform binaries and installers.
+
+Clicking a link should download the asset to your default Downloads folder. Verify the checksum if desired (CI artifacts provide `checksums.txt` when available).
 
 ---
 ## Contributor Quick Start
@@ -47,11 +74,7 @@ Welcome to the NeuroSwarm Wiki. This is the canonical, single source of truth fo
 - Documentation sync: `docs-wiki-sync.yml` (pushes `docs/wiki/*` here).
 - Integration & PoS testing: see `run-nodes-integration.yml` (may vary by branch).
 
-Artifacts include: packaged binaries (`ns-node`, `gateway-node`, `vp-node`) and start scripts with health wait logic. Windows ZIPs include a `start-windows.bat` that opens a persistent CMD window and defaults to `--status` for heartbeat logs.
-
-Windows start scripts:
-- The Windows ZIPs include `start-windows.bat` that starts the node in a new CMD shell via `cmd /k` and defaults to `--status` (emits periodic heartbeat lines).
-- Maintainers can verify the start script and the presence of `--status` using the commands in the Download -> "Verify Windows start-windows.bat" section; CI will also check these during packaging.
+Artifacts include: packaged binaries (`ns-node`, `gateway-node`, `vp-node`) and start scripts with health wait logic.
 
 ---
 ## Architecture & Governance
@@ -68,3 +91,5 @@ Windows start scripts:
 If a page you need is missing, create a PR; CI will sync it here. This Home page is auto‑refreshed from `neuroswarm/docs/wiki/Home.md` via `pushDocsToWiki.mjs`.
 
 Last updated: 2025-11-16
+
+_If you want to help maintain the wiki: see [How to Contribute](Contributing.md) and [Contributor Onboarding](Contributor-Onboarding.md)._
